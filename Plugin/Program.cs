@@ -23,6 +23,7 @@ var arguments = new KernelArguments(new PromptExecutionSettings
 });
 
 arguments.Add("history", history);
+
 var prompt = @"
     {{$history}}
     User: {{$input}}
@@ -33,7 +34,7 @@ var prompt = @"
 //    FunctionChoiceBehavior = FunctionChoiceBehavior.Auto()
 //};
 
-//var result = await kernel.InvokePromptAsync("Current system date time", new (settings));
+//var result = await kernel.InvokePromptAsync("Current system date time", new(settings));
 
 var result = await kernel.InvokePromptAsync(prompt, new KernelArguments(arguments)
 {
